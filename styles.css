@@ -1,0 +1,124 @@
+@font-face {
+  font-family: Pretendard;
+  src: url('assets/fonts/PretendardVariable.woff2') format('woff2');
+  font-weight: 45 920;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('assets/fonts/DMSans-Variable.ttf') format('truetype');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f5f3ec;
+  --forest: #203d32;
+  --muted: #526156;
+  --line: #c9cbbd;
+  --gutter: clamp(1.25rem, 4.5vw, 4.5rem);
+  --font-ko: Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-en: 'DM Sans', var(--font-ko);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  background: var(--paper);
+  color: var(--forest);
+  font: 400 1rem/1.65 var(--font-ko);
+  word-break: keep-all;
+}
+
+::selection { background: var(--forest); color: var(--paper); }
+
+img { display: block; max-width: 100%; }
+h1, p { margin: 0; }
+
+.frame {
+  width: min(calc(100% - 2 * var(--gutter)), 86rem);
+  margin-inline: auto;
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  min-height: clamp(3.65rem, 9svh, 5rem);
+}
+
+.masthead img { flex: none; }
+.masthead span { flex: 1; border-top: 1px solid var(--line); }
+
+.brand-stage {
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+
+.brand-identity {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  padding: clamp(1.6rem, 4svh, 4rem) var(--gutter) clamp(3.5rem, 8svh, 7rem);
+  text-align: center;
+}
+
+.brand-identity h1 { line-height: 1; }
+
+.brand-identity h1 img {
+  width: clamp(13.5rem, min(76vw, 53svh), 29rem);
+  height: auto;
+}
+
+.brand-name {
+  font: 700 clamp(0.8rem, 1.32vw, 1.08rem)/1.4 var(--font-en);
+  letter-spacing: 0.36em;
+  padding-inline-start: 0.36em;
+}
+
+.brand-line {
+  margin-top: clamp(1.5rem, 4svh, 2.75rem);
+  color: var(--forest);
+  font-size: clamp(1.12rem, 2.15vw, 1.72rem);
+  font-weight: 480;
+  letter-spacing: -0.035em;
+  line-height: 1.45;
+}
+
+.ambient {
+  overflow: hidden;
+  height: clamp(4.6rem, 16svh, 9rem);
+  background: #e7e0cf;
+}
+
+.ambient img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 84%;
+  filter: saturate(0.52);
+  opacity: 0.62;
+}
+
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(3.15rem, 7.3svh, 4.4rem);
+  color: var(--muted);
+  font: 620 0.625rem/1.4 var(--font-en);
+  letter-spacing: 0.15em;
+}
+
+@media (max-width: 37.5rem) {
+  .brand-identity h1 img { width: clamp(12rem, 78vw, 20rem); }
+  .brand-identity { padding-bottom: clamp(2.4rem, 7svh, 4.3rem); }
+  .ambient { height: clamp(4.3rem, 13svh, 6.3rem); }
+  .ambient img { object-position: 58% 88%; }
+}
