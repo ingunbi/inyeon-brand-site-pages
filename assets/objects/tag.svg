@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 680" role="img" aria-labelledby="tag-title tag-desc">
+  <title id="tag-title">인연 여행 태그 콘셉트</title>
+  <desc id="tag-desc">아이보리색 태그에 초록 인연 심벌과 영문 이름을 넣고, 짙은 초록 고리와 금속색 링을 연결한 디자인 모형.</desc>
+  <defs>
+    <linearGradient id="tag-paper" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fcfaf3"/>
+      <stop offset="0.55" stop-color="#f5f3ec"/>
+      <stop offset="1" stop-color="#eae5d9"/>
+    </linearGradient>
+    <linearGradient id="tag-webbing" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#173227"/>
+      <stop offset="0.25" stop-color="#2c4c3c"/>
+      <stop offset="0.65" stop-color="#203d32"/>
+      <stop offset="1" stop-color="#122e22"/>
+    </linearGradient>
+    <linearGradient id="tag-metal" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#b5ae98"/>
+      <stop offset="0.28" stop-color="#f0e8d1"/>
+      <stop offset="0.56" stop-color="#9b9481"/>
+      <stop offset="0.79" stop-color="#dcd4bc"/>
+      <stop offset="1" stop-color="#a49c87"/>
+    </linearGradient>
+    <pattern id="tag-weave" width="3" height="3" patternUnits="userSpaceOnUse">
+      <path d="M0 0h3M0 1.5h3" stroke="#95a38a" stroke-width="0.4" opacity="0.18"/>
+    </pattern>
+    <filter id="tag-shadow" x="-40%" y="-20%" width="180%" height="160%">
+      <feDropShadow dx="5" dy="18" stdDeviation="14" flood-color="#24382c" flood-opacity="0.15"/>
+    </filter>
+    <filter id="tag-ring-shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="1" dy="3" stdDeviation="2" flood-color="#413f32" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <g transform="rotate(11 400 345)" filter="url(#tag-shadow)">
+    <rect x="281" y="205" width="240" height="370" rx="24" fill="#d9d2c3"/>
+    <rect x="278" y="200" width="240" height="370" rx="24" fill="url(#tag-paper)" stroke="#cfc8b7" stroke-width="1"/>
+    <rect x="287" y="209" width="222" height="352" rx="17" fill="none" stroke="#e0dbce" stroke-width="1"/>
+    <rect x="379" y="223" width="38" height="14" rx="7" fill="#bcb5a3"/>
+    <rect x="381" y="224" width="34" height="11" rx="5.5" fill="#777d6a"/>
+
+    <g filter="url(#tag-ring-shadow)">
+      <path d="M378 217v-24a21 21 0 0 1 42 0v24a21 21 0 0 1-42 0Z" fill="none" stroke="#8f8975" stroke-width="7"/>
+      <path d="M378 216v-23a21 21 0 0 1 42 0v23a21 21 0 0 1-42 0Z" fill="none" stroke="url(#tag-metal)" stroke-width="5.5"/>
+    </g>
+
+    <path d="M365 192V104a34 34 0 0 1 68 0v88h-18v-88a16 16 0 0 0-32 0v88Z" fill="url(#tag-webbing)"/>
+    <path d="M365 192V104a34 34 0 0 1 68 0v88h-18v-88a16 16 0 0 0-32 0v88Z" fill="url(#tag-weave)"/>
+    <path d="M370 184v-80a29 29 0 0 1 58 0v80" fill="none" stroke="#83947a" stroke-width="0.8" stroke-dasharray="1 3" opacity="0.7"/>
+    <path d="M375 172h48v27a10 10 0 0 1-10 10h-28a10 10 0 0 1-10-10Z" fill="#1b382b"/>
+    <path d="M380 177h38v23h-38Z" fill="none" stroke="#83947a" stroke-width="0.7" stroke-dasharray="1 3" opacity="0.65"/>
+
+    <g transform="translate(350 326) scale(0.86)" fill="#203d32">
+      <g transform="translate(8 8)">
+        <path d="M10 8h12v54c0 6.627 5.373 12 12 12h18v12H34C20.745 86 10 75.255 10 62Z"/>
+        <path d="M86 88H74V34c0-6.627-5.373-12-12-12H44V10h18c13.255 0 24 10.745 24 24Z"/>
+        <path d="M44 10h12v76H44Z"/>
+      </g>
+    </g>
+
+    <g transform="translate(354 489)" fill="none" stroke="#203d32" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-label="INYEON">
+      <path d="M0 0h7M3.5 0v13M0 13h7"/>
+      <path d="M15 13V0l9 13V0"/>
+      <path d="m32 0 5 7 5-7m-5 7v6"/>
+      <path d="M58 0h-8v13h8m-8-6.5h7"/>
+      <path d="M70 0c-6 0-6 13 0 13s6-13 0-13Z"/>
+      <path d="M83 13V0l9 13V0"/>
+    </g>
+  </g>
+</svg>

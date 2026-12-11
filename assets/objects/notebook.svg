@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 680" role="img" aria-labelledby="notebook-title notebook-desc">
+  <title id="notebook-title">인연 포켓 노트 콘셉트</title>
+  <desc id="notebook-desc">초록 표지에 인연 워드마크가 작게 새겨진 포켓 노트와 크림색 카드의 디자인 모형.</desc>
+  <defs>
+    <linearGradient id="notebook-cover" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#2b4a3d"/>
+      <stop offset="0.54" stop-color="#203d32"/>
+      <stop offset="1" stop-color="#19352b"/>
+    </linearGradient>
+    <linearGradient id="notebook-spine" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#132d23"/>
+      <stop offset="0.55" stop-color="#254437"/>
+      <stop offset="1" stop-color="#203d32"/>
+    </linearGradient>
+    <linearGradient id="notebook-pages" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#f5f3ec"/>
+      <stop offset="1" stop-color="#dedace"/>
+    </linearGradient>
+    <filter id="notebook-soft-shadow" x="-35%" y="-25%" width="170%" height="165%">
+      <feDropShadow dx="3" dy="18" stdDeviation="14" flood-color="#24382c" flood-opacity="0.17"/>
+    </filter>
+    <filter id="notebook-card-shadow" x="-25%" y="-40%" width="150%" height="190%">
+      <feDropShadow dx="1" dy="6" stdDeviation="6" flood-color="#24382c" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <g transform="rotate(13 496 451)" filter="url(#notebook-card-shadow)">
+    <rect x="369" y="374" width="251" height="155" rx="2" fill="#f5f3ec" stroke="#d9d5c9" stroke-width="1"/>
+    <path d="M393 400h54M393 408h28" stroke="#b5b9aa" stroke-width="1"/>
+    <g transform="translate(552 461) scale(0.37)" fill="#203d32">
+      <g transform="translate(8 8)">
+        <path d="M10 8h12v54c0 6.627 5.373 12 12 12h18v12H34C20.745 86 10 75.255 10 62Z"/>
+        <path d="M86 88H74V34c0-6.627-5.373-12-12-12H44V10h18c13.255 0 24 10.745 24 24Z"/>
+        <path d="M44 10h12v76H44Z"/>
+      </g>
+    </g>
+  </g>
+
+  <g transform="rotate(-10 389 333)" filter="url(#notebook-soft-shadow)">
+    <rect x="248" y="114" width="296" height="449" rx="13" fill="#132b22"/>
+    <rect x="252" y="117" width="288" height="442" rx="10" fill="url(#notebook-pages)"/>
+    <path d="M268 548h259M267 552h260M267 556h257" stroke="#bbb9ac" stroke-width="0.7" opacity="0.7"/>
+    <path d="M539 139v400" stroke="#d0ccbf" stroke-width="1"/>
+    <rect x="240" y="103" width="297" height="447" rx="12" fill="url(#notebook-cover)" stroke="#173226" stroke-width="1"/>
+    <path d="M253 104h5v445h-5a12 12 0 0 1-12-12V116a12 12 0 0 1 12-12Z" fill="url(#notebook-spine)"/>
+    <path d="M262 113v427" stroke="#51705b" stroke-width="0.7" opacity="0.4"/>
+    <path d="M274 104h250a12 12 0 0 1 12 12v418" fill="none" stroke="#8b9b83" stroke-width="0.75" opacity="0.21"/>
+
+    <g transform="translate(350 206) scale(0.32)" fill="#e6e5d5">
+      <g transform="translate(24 24)">
+        <path fill-rule="evenodd" d="M54 30a24 24 0 1 1-48 0a24 24 0 1 1 48 0ZM44 30a14 14 0 1 0-28 0a14 14 0 1 0 28 0Z"/>
+        <path d="M82 6h10v52H82Z"/>
+        <path d="M12 70h10v18h70v10H12Z"/>
+      </g>
+      <g transform="translate(128 24)">
+        <path fill-rule="evenodd" d="M54 30a24 24 0 1 1-48 0a24 24 0 1 1 48 0ZM44 30a14 14 0 1 0-28 0a14 14 0 1 0 28 0Z"/>
+        <path d="M82 6h10v52H82ZM62 18h20v10H62ZM62 40h20v10H62Z"/>
+        <path d="M12 70h10v18h70v10H12Z"/>
+      </g>
+    </g>
+
+    <rect x="507" y="108" width="10" height="444" rx="3" fill="#132f25"/>
+    <path d="M509 112v435" stroke="#4b6653" stroke-width="0.8" opacity="0.5"/>
+    <path d="M517 112v434" stroke="#10291f" stroke-width="1" opacity="0.8"/>
+    <path d="M294 550v24l8-6 8 6v-24" fill="#b14f34"/>
+  </g>
+</svg>
