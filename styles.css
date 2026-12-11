@@ -156,9 +156,9 @@ main:focus { outline: none; }
 .collection-number { flex: none; color: var(--muted); font: 650 11px/1 "DM Sans", sans-serif; letter-spacing: .08em; }
 .collection-arrow { flex: none; margin-inline-start: auto; font-size: 20px; line-height: 1; }
 
-.edition { background: #ebe8de; padding-block: clamp(50px, 7.5vw, 116px); }
+.edition { background: #ebe8de; padding-block: clamp(36px, 5.5vw, 84px); }
 .edition--lisbon { background: var(--paper); }
-.edition-layout { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .79fr); gap: clamp(45px, 9vw, 156px); align-items: center; }
+.edition-layout, .story-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(36px, 6vw, 96px); align-items: center; }
 .flatlay-visual { min-width: 0; }
 .flatlay-visual img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; }
 .product-visual { min-width: 0; }
@@ -190,14 +190,10 @@ main:focus { outline: none; }
 .product-description, .story-body { font-size: clamp(16px, 1.5vw, 19px); line-height: 1.68; }
 .sample-status { margin-top: 17px; color: var(--muted); font-size: 13px; }
 
-.story { background: var(--moss); color: var(--paper); padding-block: clamp(50px, 8vw, 114px); }
+.story { background: var(--moss); color: var(--paper); padding-block: clamp(36px, 5.5vw, 84px); }
 .story--lisbon { background: #293741; }
-.story--lisbon .journal-photo img { object-position: center 62%; }
-.story--osaka { background: #222c32; --accent: #d8ba89; }
-.story--osaka .journal-photo { width: 100%; max-width: 480px; justify-self: center; }
-.story--osaka .journal-photo img { aspect-ratio: 4 / 5; object-position: 50% 52%; }
-.story-layout { display: grid; grid-template-columns: minmax(0, 1.24fr) minmax(0, .83fr); gap: clamp(45px, 8vw, 120px); align-items: center; }
-.journal-photo img { width: 100%; height: auto; aspect-ratio: 1.37; object-fit: cover; object-position: center 58%; }
+.story--lisbon .journal-photo img { object-position: center 55%; }
+.journal-photo img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: center 54%; }
 .journal-photo figcaption { display: flex; justify-content: space-between; gap: 12px; padding-top: 10px; font-size: 11px; font-weight: 630; letter-spacing: .075em; color: #d6ded4; }
 .story-copy h2 {
   margin-block: 15px 19px;
@@ -205,10 +201,25 @@ main:focus { outline: none; }
   letter-spacing: -.039em;
   text-wrap: balance;
 }
+.story-copy h2:lang(ko) { word-break: keep-all; }
 .story .kicker { color: var(--accent); }
 .story-body { color: #e2e7dc; }
 .story-link { display: inline-flex; gap: 13px; margin-top: 20px; padding-block: 8px; font-size: 14px; font-weight: 710; text-underline-offset: 4px; }
 .story-link:hover { color: var(--accent); }
+
+.edition--osaka { background: #222c32; color: var(--paper); --accent: #d8ba89; }
+.edition--osaka .edition-layout { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; gap: clamp(16px, 2.3vw, 34px); }
+.edition--osaka .product-copy { grid-column: 1 / -1; max-width: none; }
+.edition--osaka .kicker { color: var(--accent); }
+.edition--osaka .product-copy h2 { margin-block: 8px 10px; font-size: clamp(41px, 5vw, 76px); text-wrap: wrap; }
+.edition--osaka .sample-status { margin-top: 8px; color: #cbd1cc; }
+.osaka-archive { min-width: 0; }
+.osaka-archive img { aspect-ratio: 4 / 3; object-position: center 50%; }
+.osaka-archive figcaption { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: end; padding-top: 12px; }
+.osaka-archive .kicker, .archive-title { grid-column: 1 / -1; }
+.archive-title { color: var(--paper); font: 400 clamp(19px, 2.2vw, 32px)/1.15 var(--serif); letter-spacing: -.015em; }
+.osaka-archive time { white-space: nowrap; }
+
 .site-footer { min-height: 97px; display: flex; align-items: center; justify-content: space-between; gap: 15px; }
 .footer-top { white-space: nowrap; }
 
@@ -249,6 +260,10 @@ main:focus { outline: none; }
   .story-layout { gap: 32px; }
   .product-copy h2 { font-size: clamp(43px, 10vw, 67px); text-wrap: wrap; }
   .story-copy h2 { font-size: clamp(43px, 10vw, 65px); text-wrap: wrap; }
+  .edition--osaka .edition-layout { grid-template-columns: minmax(0, 1fr); }
+  .osaka-archive { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: center; gap: 14px; }
+  .osaka-archive img { aspect-ratio: 1; }
+  .osaka-archive figcaption { grid-template-columns: minmax(0, 1fr); padding-top: 0; }
   .site-footer { min-height: 76px; }
 }
 
