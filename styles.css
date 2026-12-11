@@ -191,6 +191,8 @@ main:focus { outline: none; }
 .sample-status { margin-top: 17px; color: var(--muted); font-size: 13px; }
 
 .story { background: var(--moss); color: var(--paper); padding-block: clamp(50px, 8vw, 114px); }
+.story--lisbon { background: #293741; }
+.story--lisbon .journal-photo img { object-position: center 62%; }
 .story-layout { display: grid; grid-template-columns: minmax(0, 1.24fr) minmax(0, .83fr); gap: clamp(45px, 8vw, 120px); align-items: center; }
 .journal-photo img { width: 100%; height: auto; aspect-ratio: 1.37; object-fit: cover; object-position: center 58%; }
 .journal-photo figcaption { display: flex; justify-content: space-between; gap: 12px; padding-top: 10px; font-size: 11px; font-weight: 630; letter-spacing: .075em; color: #d6ded4; }
