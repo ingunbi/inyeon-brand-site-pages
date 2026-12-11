@@ -163,12 +163,12 @@ main:focus { outline: none; }
 }
 .sample-status { color: var(--muted); font-size: 13px; }
 .edition, .archive-entry { display: flex; flex-direction: column; align-items: start; min-width: 0; scroll-margin-top: 20px; }
-.edition-photo { position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: #dedbd1; }
+.edition-photo, .product-shot, .print-shot { position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: #dedbd1; }
 .edition-photo:hover { box-shadow: 0 0 0 1px var(--ink); }
-.edition-photo img { position: absolute; height: auto; max-width: none; }
-.edition-photo--hong-kong img { width: 210%; left: -3.45%; top: -6%; }
-.edition-photo--lisbon img { width: 187.5%; left: -1.7%; top: 0; }
-.edition-photo--osaka img { width: 187.5%; left: 0; top: 0; }
+.edition-photo img, .product-shot img, .print-shot img { position: absolute; height: auto; max-width: none; }
+.edition-photo--hong-kong img, .product-shot--hong-kong img { width: 210%; left: -3.45%; top: -6%; }
+.edition-photo--lisbon img, .product-shot--lisbon img { width: 187.5%; left: -1.7%; top: 0; }
+.edition-photo--osaka img, .product-shot--osaka img { width: 187.5%; left: 0; top: 0; }
 .edition .kicker { margin-top: 16px; color: var(--muted); }
 .edition h3 {
   margin-block: 7px 8px;
@@ -178,15 +178,38 @@ main:focus { outline: none; }
 .product-description { font-size: 15px; line-height: 1.5; }
 .edition-actions { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: auto; padding-top: 4px; }
 
-.edition-dialog { width: min(calc(100% - 30px), 1050px); max-height: calc(100% - 30px); padding: clamp(10px, 2vw, 24px); border: 0; background: var(--paper); color: var(--ink); }
-.edition-dialog::backdrop { background: #121a16c2; }
-.edition-dialog-heading { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-.edition-dialog-heading h2 { font: 400 clamp(20px, 3.2vw, 37px)/1.12 var(--display-serif); letter-spacing: -.035em; }
-.edition-dialog-heading button { min-height: 44px; padding: 4px 8px; border: 0; background: transparent; color: var(--ink); white-space: nowrap; cursor: pointer; }
-.edition-dialog-heading button:hover { text-decoration: underline; text-underline-offset: 4px; }
-.edition-dialog-heading button span { margin-left: 4px; font-size: 20px; }
-.edition-dialog img { width: 100%; height: auto; max-height: 75dvh; object-fit: contain; }
-body:has(.edition-dialog[open]) { overflow: hidden; }
+.product-page, .city-story { padding-block: 14px clamp(42px, 7vw, 100px); }
+.page-back { display: inline-flex; align-items: center; min-height: 44px; gap: 9px; font-size: 13px; font-weight: 670; text-underline-offset: 4px; }
+.product-layout { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(25px, 6vw, 92px); margin-top: clamp(12px, 2.3vw, 30px); }
+.product-gallery { display: grid; gap: 10px; min-width: 0; max-width: 580px; width: 100%; }
+.print-shot--hong-kong img { width: 375%; left: -45%; top: -38%; }
+.print-shot--lisbon img { width: 224%; right: 0; top: -6%; }
+.print-shot--osaka img { width: 216%; right: 0; top: -7%; }
+.gallery-controls { display: flex; flex-wrap: wrap; gap: 6px; }
+.gallery-controls button { min-height: 44px; border: 1px solid var(--line); background: transparent; color: var(--ink); padding: 5px 15px; cursor: pointer; font-size: 13px; }
+.gallery-controls button:hover { border-color: var(--ink); }
+.gallery-controls button[aria-pressed="true"] { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.product-info { min-width: 0; align-self: start; padding-block: clamp(18px, 6vw, 82px) 12px; }
+.product-info .kicker, .story-heading .kicker { color: var(--muted); }
+.product-info h1, .story-heading h1 { font: 400 clamp(44px, 6.7vw, 96px)/.98 var(--serif); letter-spacing: -.052em; text-wrap: balance; }
+.product-info h1 { font-family: var(--display-serif); margin-block: 12px 16px; }
+.product-info .product-description { font-size: clamp(16px, 1.55vw, 21px); }
+.product-color { margin-block: 21px 4px; font-size: 14px; font-weight: 660; }
+.editorial-link { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: 14px; font-weight: 710; text-underline-offset: 5px; }
+.editorial-link:hover { text-decoration-thickness: 2px; }
+.product-info .editorial-link { margin-top: 19px; }
+
+.city-story { max-width: 960px; }
+.story-heading { max-width: 820px; margin-block: clamp(18px, 3.8vw, 56px) clamp(21px, 4.2vw, 56px); }
+.story-heading h1 { margin-block: 12px 15px; }
+.story-heading :lang(ko), .story-text :lang(ko) { word-break: keep-all; }
+.story-lead { max-width: 48ch; font-size: clamp(17px, 2vw, 24px); color: var(--muted); }
+.story-figure img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%; }
+.story-figure--hong-kong img { object-position: center 54%; }
+.story-figure--lisbon img { object-position: center 55%; }
+.story-text { max-width: 58ch; margin-block: clamp(24px, 4vw, 56px) 0; margin-inline: auto; }
+.story-text p { font-size: clamp(17px, 1.7vw, 21px); line-height: 1.75; }
+.story-text .editorial-link { margin-top: 16px; }
 
 .archive { background: #eeece2; padding-block: clamp(36px, 6.5vw, 96px); }
 .archive .section-heading { padding-top: clamp(16px, 2.4vw, 34px); border-top: 1px solid var(--ink); }
@@ -195,7 +218,7 @@ body:has(.edition-dialog[open]) { overflow: hidden; }
 .archive-photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%; }
 .archive-photo--hong-kong img { object-position: center 54%; }
 .archive-photo--lisbon img { object-position: center 55%; }
-.archive-photo figcaption {
+.archive-photo figcaption, .story-figure figcaption {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -208,7 +231,7 @@ body:has(.edition-dialog[open]) { overflow: hidden; }
   font-weight: 650;
   letter-spacing: .025em;
 }
-.archive-photo time { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.archive-photo time, .story-figure time { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .archive-entry h3 {
   margin-block: 12px 8px;
   font: 400 clamp(23px, 2.55vw, 38px)/1.08 var(--serif);
@@ -254,6 +277,8 @@ body:has(.edition-dialog[open]) { overflow: hidden; }
   .card-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .edition h3 { font-size: clamp(31px, 7.3vw, 42px); }
   .archive-entry h3 { font-size: clamp(29px, 6.5vw, 38px); }
+  .product-layout { grid-template-columns: minmax(0, 1fr); }
+  .product-info { padding-block: 0; }
   .site-footer { min-height: 76px; }
 }
 

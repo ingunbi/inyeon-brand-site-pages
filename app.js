@@ -1,19 +1,21 @@
-const editionDialog = document.querySelector(".edition-dialog");
-const dialogTitle = editionDialog.querySelector("h2");
-const dialogImage = editionDialog.querySelector("img");
 const languageMenu = document.querySelector("[data-language-menu]");
 const languageLinks = [...languageMenu.querySelectorAll(".language-link")];
 
-for (const link of document.querySelectorAll("[data-edition-photo], [data-edition-detail]")) {
-  link.addEventListener("click", (event) => {
-    if (typeof editionDialog.showModal !== "function" || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const edition = link.closest(".edition");
-    dialogTitle.textContent = edition.querySelector("h3").textContent;
-    dialogImage.alt = edition.querySelector("img").dataset.fullAlt;
-    dialogImage.src = link.href;
-    editionDialog.showModal();
-  });
+const gallery = document.querySelector(".product-gallery");
+if (gallery) {
+  const controls = gallery.querySelector(".gallery-controls");
+  const buttons = [...controls.querySelectorAll("[data-gallery-view]")];
+  const panels = [...gallery.querySelectorAll("[data-gallery-panel]")];
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      for (const option of buttons) option.setAttribute("aria-pressed", String(option === button));
+      for (const panel of panels) panel.hidden = panel.dataset.galleryPanel !== button.dataset.galleryView;
+    });
+  }
+
+  gallery.querySelector('[data-gallery-panel="detail"]').hidden = true;
+  controls.hidden = false;
 }
 
 function updateLanguageLinks() {
