@@ -1,22 +1,20 @@
-const gallery = document.querySelector("[data-gallery]");
-const image = gallery.querySelector("img");
-const options = gallery.querySelector(".view-options");
-const viewButtons = [...options.querySelectorAll("[data-view]")];
+const editionDialog = document.querySelector(".edition-dialog");
+const dialogTitle = editionDialog.querySelector("h2");
+const dialogImage = editionDialog.querySelector("img");
 const languageMenu = document.querySelector("[data-language-menu]");
 const languageLinks = [...languageMenu.querySelectorAll(".language-link")];
 
-for (const button of viewButtons) {
-  button.addEventListener("click", () => {
-    const side = button.dataset.view;
-    gallery.dataset.side = side;
-    image.alt = gallery.dataset[side + "Alt"];
-
-    for (const option of viewButtons) {
-      option.setAttribute("aria-pressed", String(option === button));
-    }
+for (const link of document.querySelectorAll("[data-edition-photo], [data-edition-detail]")) {
+  link.addEventListener("click", (event) => {
+    if (typeof editionDialog.showModal !== "function" || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const edition = link.closest(".edition");
+    dialogTitle.textContent = edition.querySelector("h3").textContent;
+    dialogImage.alt = edition.querySelector("img").dataset.fullAlt;
+    dialogImage.src = link.href;
+    editionDialog.showModal();
   });
 }
-options.hidden = false;
 
 function updateLanguageLinks() {
   for (const link of languageLinks) {
