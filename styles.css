@@ -209,7 +209,8 @@ main:focus { outline: none; }
 .story-figure--lisbon img { object-position: center 55%; }
 .story-text { max-width: 58ch; margin-block: clamp(24px, 4vw, 56px) 0; margin-inline: auto; }
 .story-text p { font-size: clamp(17px, 1.7vw, 21px); line-height: 1.75; }
-.story-text .editorial-link { margin-top: 16px; }
+.story-text p + p { margin-top: 1.1em; }
+.story-text .editorial-link { margin-top: 22px; color: var(--muted); }
 
 .archive { background: #eeece2; padding-block: clamp(36px, 6.5vw, 96px); }
 .archive .section-heading { padding-top: clamp(16px, 2.4vw, 34px); border-top: 1px solid var(--ink); }
